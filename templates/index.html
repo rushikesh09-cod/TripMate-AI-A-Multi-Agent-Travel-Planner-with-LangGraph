@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripMate AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <span class="brand-mark">T</span>
+            <div>
+                <strong>TripMate AI</strong>
+                <small>Multi-agent travel planner</small>
+            </div>
+        </div>
+
+        <button class="new-trip" onclick="newTrip()">+ New trip</button>
+
+        <nav class="side-group">
+            <h4>Quick destinations</h4>
+            <button onclick="setPrompt('Plan a complete 7 days Japan trip from Bangladesh including flights, hotels and sightseeing under 2 lakhs.')">🇯🇵 Japan, 7 days</button>
+            <button onclick="setPrompt('Plan a 5 days Dubai trip from Dhaka with flights, hotels and sightseeing.')">🇦🇪 Dubai, 5 days</button>
+            <button onclick="setPrompt('Plan a 7 days Thailand trip from Bangladesh with budget hotels and sightseeing.')">🇹🇭 Thailand, 7 days</button>
+            <button onclick="setPrompt('Give me all country flight info.')">🌍 Global flights</button>
+        </nav>
+
+        <div class="side-group grow">
+            <h4>Recent trips</h4>
+            <div id="historyList" class="history"></div>
+        </div>
+
+        <div class="side-foot">
+            <span class="dot"></span> Agents online
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+        <header class="topbar">
+            <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
+            <div>
+                <h1>Where to next?</h1>
+                <p>Describe your trip. Agents search flights, compare hotels and write the itinerary.</p>
+            </div>
+            <div class="thread-chip" id="threadInfo">No active trip</div>
+        </header>
+
+        <!-- Stats -->
+        <section class="stats">
+            <article class="stat">
+                <span class="stat-label">Flights found</span>
+                <strong id="statFlights">0</strong>
+            </article>
+            <article class="stat">
+                <span class="stat-label">Hotels found</span>
+                <strong id="statHotels">0</strong>
+            </article>
+            <article class="stat">
+                <span class="stat-label">Itinerary days</span>
+                <strong id="statDays">0</strong>
+            </article>
+            <article class="stat">
+                <span class="stat-label">AI calls used</span>
+                <strong id="statCalls">0</strong>
+            </article>
+        </section>
+
+        <!-- Planner -->
+        <section class="planner">
+            <label for="userInput">Your trip request</label>
+            <div class="input-row">
+                <textarea id="userInput" placeholder="Plan a complete 7 days Japan trip including flights, hotels and sightseeing under 2 lakhs..."></textarea>
+                <button id="sendBtn" onclick="sendMessage()">
+                    <span id="btnText">Generate plan</span>
+                    <span id="btnLoader" class="loader hidden"></span>
+                </button>
+            </div>
+            <div class="hint-row">
+                <span id="loadingStep" class="loading-step hidden"></span>
+                <span class="kbd-hint">Ctrl + Enter to send</span>
+            </div>
+        </section>
+
+        <section id="errorBox" class="error-box hidden" role="alert"></section>
+
+        <!-- Empty state -->
+        <section id="emptyState" class="empty">
+            <div class="empty-art">✈️</div>
+            <h3>No trip yet</h3>
+            <p>Pick a quick destination on the left or type your own request above.</p>
+        </section>
+
+        <!-- Result -->
+        <section id="resultSection" class="result hidden">
+            <div class="ticket-head">
+                <div>
+                    <span class="ticket-label">Trip plan</span>
+                    <h2 id="tripTitle">Your travel plan</h2>
+                </div>
+                <div class="result-actions">
+                    <button class="btn-ghost copy-btn" onclick="copyResult()">Copy</button>
+                    <button class="btn-solid download-btn" onclick="downloadPDF()">Download PDF</button>
+                </div>
+            </div>
+
+            <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="plan" role="tab">Plan</button>
+                <button class="tab" data-tab="flights" role="tab">Flights</button>
+                <button class="tab" data-tab="hotels" role="tab">Hotels</button>
+                <button class="tab" data-tab="itinerary" role="tab">Itinerary</button>
+            </div>
+
+            <div class="panel active" id="panel-plan">
+                <div id="pdfContent" class="pdf-content">
+                    <h1 class="pdf-title">AI Travel Plan</h1>
+                    <div id="resultBox" class="result-box"></div>
+                </div>
+            </div>
+            <div class="panel" id="panel-flights"><div id="flightsBox" class="cards"></div></div>
+            <div class="panel" id="panel-hotels"><div id="hotelsBox" class="cards"></div></div>
+            <div class="panel" id="panel-itinerary"><div id="itineraryBox" class="result-box paper"></div></div>
+        </section>
+
+        <footer>Built with FastAPI, LangGraph, Groq, PostgreSQL, Tavily and AviationStack</footer>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>
