@@ -1,6 +1,6 @@
 # TripMate AI — Multi-Agent Travel Planner
 
-**Live Demo:** [Open TripMate AI on Render](https://onrender.com)
+**Live Demo:** [[Open TripMate AI on Render](https://onrender.com)](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com)
 
 TripMate AI converts a plain-text trip prompt into an organized travel guide with flight options, stay recommendations, and a daily schedule. It coordinates multiple specialized agents through **LangGraph**, **LangChain**, and **FastAPI**.
 
@@ -9,7 +9,7 @@ TripMate AI converts a plain-text trip prompt into an organized travel guide wit
 ## Live Application
 
 Launch the hosted app in your browser:
-- **[TripMate AI Live App](https://onrender.com)**
+[- **[TripMate AI Live App](https://onrender.com)**](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com)
 
 *(Hosted on Render's free tier—if the app has been idle, allow ~50 seconds for the container to wake up on your first visit.)*
 
