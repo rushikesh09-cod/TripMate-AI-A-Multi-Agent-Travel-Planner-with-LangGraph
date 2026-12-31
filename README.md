@@ -1,62 +1,61 @@
-# ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph
+# TripMate AI — Multi-Agent Travel Planner
 
-🌐 **Live Demo:** [https://onrender.com]([https://onrender.com](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com))
+**Live Demo:** [Open TripMate AI on Render](https://onrender.com)
 
-An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with **LangGraph**, **LangChain**, and **FastAPI**.
+TripMate AI converts a plain-text trip prompt into an organized travel guide with flight options, stay recommendations, and a daily schedule. It coordinates multiple specialized agents through **LangGraph**, **LangChain**, and **FastAPI**.
 
 ---
 
 ## Live Application
 
-Try the deployed web app directly in your browser:
-👉 **[Launch TripMate AI Live]([https://onrender.com](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com))**
+Launch the hosted app in your browser:
+- **[TripMate AI Live App](https://onrender.com)**
 
-*(Note: Hosted on Render's free tier—if inactive, the first request may take ~30–50 seconds to wake up.)*
-
----
-
-## Why This Project?
-
-Planning a trip usually means jumping between multiple websites, tools, and spreadsheets. This project brings that flow into one experience by combining:
-
-- A **flight-search agent**
-- A **hotel-research agent**
-- An **itinerary-planning agent**
-- A **final response agent**
-
-All coordinated through a **LangGraph** workflow.
+*(Hosted on Render's free tier—if the app has been idle, allow ~50 seconds for the container to wake up on your first visit.)*
 
 ---
 
-## Features
+## Overview
 
-- ✈️ **Flight research** using AviationStack
-- 🏨 **Hotel suggestions** using Tavily search
-- 🧠 **Multi-agent orchestration** with LangGraph
-- 📝 **Structured travel itinerary** generation
-- 🌐 **FastAPI backend** with a simple web interface
-- 💾 **Conversation state persistence** using PostgreSQL
-- ⚡ **LLM-powered responses** with Groq
+Instead of switching across separate booking portals, search engines, and notes, TripMate AI runs four coordinated agents in one pipeline:
+
+1. **Flight Agent** — Gathers airline and route details using AviationStack.
+2. **Hotel Agent** — Finds lodging options and nightly rate estimates using Tavily.
+3. **Itinerary Agent** — Builds a practical, budget-conscious day-by-day plan.
+4. **Final Agent** — Formats all findings into a clean, readable travel report.
 
 ---
 
-## Tech Stack
+## Core Capabilities
 
-- **Backend:** Python 3.10+, FastAPI, Jinja2
+- **Flight Discovery** via AviationStack data
+- **Accommodation Search** powered by Tavily
+- **Multi-Agent Routing** managed by LangGraph
+- **Day-by-Day Itinerary Generation** with budget awareness
+- **FastAPI Server & Web UI** built with Jinja2, HTML, CSS, and JavaScript
+- **Persistent Thread History** stored in PostgreSQL
+- **Fast Inference** driven by Groq LLMs
+
+---
+
+## Technology Stack
+
+- **Web & API:** Python 3.10+, FastAPI, Jinja2
 - **Frontend:** HTML, CSS, JavaScript
-- **AI & Orchestration:** LangGraph, LangChain, Groq LLMs
-- **Database:** PostgreSQL
-- **External APIs:** Tavily API, AviationStack API
+- **Agent Framework:** LangGraph, LangChain, Groq
+- **Storage:** PostgreSQL
+- **Data Providers:** AviationStack, Tavily
 
 ---
 
-## Project Structure
+## Directory Layout
 
 ```text
 .
-├── app.py                # FastAPI app entry point
-├── backend.py            # LangGraph travel workflow
-├── requirements.txt      # Python dependencies
-├── static/               # Static frontend assets
-├── templates/            # HTML templates
-└── tools/                # Flight and web search integrations
+├── app.py                # FastAPI server and endpoints
+├── backend.py            # LangGraph state machine and agent nodes
+├── Dockerfile            # Container build configuration for deployment
+├── requirements.txt      # Python package dependencies
+├── static/               # CSS and client-side scripts
+├── templates/            # Jinja2 HTML views
+└── tools/                # API wrappers for flights and search
