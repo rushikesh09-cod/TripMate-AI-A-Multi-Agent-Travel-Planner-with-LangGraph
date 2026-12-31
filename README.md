@@ -1,6 +1,6 @@
 # ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph
 
-🌐 **Live Demo:** [https://onrender.com](https://onrender.com)
+🌐 **Live Demo:** [https://onrender.com]([https://onrender.com](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com))
 
 An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with **LangGraph**, **LangChain**, and **FastAPI**.
 
@@ -9,7 +9,7 @@ An open-source AI travel planner that turns a natural-language trip request into
 ## Live Application
 
 Try the deployed web app directly in your browser:
-👉 **[Launch TripMate AI Live](https://onrender.com)**
+👉 **[Launch TripMate AI Live]([https://onrender.com](https://tripmate-ai-a-multi-agent-travel-planner-zixw.onrender.com))**
 
 *(Note: Hosted on Render's free tier—if inactive, the first request may take ~30–50 seconds to wake up.)*
 
